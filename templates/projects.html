@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Proyectos{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <h1 class="text-center neon-text-blue mb-5">Misiones Completadas (Proyectos)</h1>
+        <div class="row g-4">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="gamer-card">
+                    <img src="{{ project.image }}" alt="{{ project.title }}" class="card-img-top">
+                    <div class="card-body p-4">
+                        <h3 class="card-title h4">{{ project.title }}</h3>
+                        <p class="text-gray">{{ project.description }}</p>
+                        <div class="d-flex flex-wrap gap-2 mb-4">
+                            {% for tag in project.tags %}
+                            <span class="badge rounded-pill border border-neon-blue text-white">{{ tag }}</span>
+                            {% endfor %}
+                        </div>
+                        <a href="#" class="btn btn-sm btn-neon-blue">Iniciar Misión <i class="bi bi-play-fill"></i></a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}
